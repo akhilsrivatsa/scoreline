@@ -7,10 +7,14 @@ Built multi-instrument from day one: **6/7-String Guitar, Drop D Guitar, 4-Strin
 ## Quick Start
 
 ```bash
-cd /Users/akhil/.gemini/antigravity/scratch/scoreline
+cd ~/Projects/scoreline
 nvm use          # Uses Node 20.20.2 (.nvmrc)
-npm run dev      # Opens http://localhost:3000
+npm run dev      # Opens http://localhost:3000 (or pass -- -p 3010)
 ```
+
+## Documentation
+- **[docs/WALKTHROUGH.md](docs/WALKTHROUGH.md):** V1 commit-by-commit guide, end-to-end data flow, and 5 quick UI tests.
+- **[docs/PRODUCT_AND_ARCHITECTURE.md](docs/PRODUCT_AND_ARCHITECTURE.md):** Core product thesis ("Cursor for Sheet Music & Tabs") and Phase 2–4 roadmap (online music lesson room, AI mistake detection, practice homework, scheduling & payments).
 
 Run strict TypeScript check and unit tests:
 ```bash
