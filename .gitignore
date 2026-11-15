@@ -10,7 +10,9 @@ dist/
 build/
 __pycache__/
 *.pyc
+.pytest_cache/
 .venv/
+backend/.venv/
 venv/
 target/
 
