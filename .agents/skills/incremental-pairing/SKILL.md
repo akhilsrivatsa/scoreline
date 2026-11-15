@@ -19,7 +19,8 @@ The primary goal in Scoreline is that the user **always understands every piece 
    - Any key math, DSP, or UI trade-off in plain English.
 2. **Make the Minimal Edit:**
    - Keep functions short, single-purpose, and readable.
-3. **Walk Through the Diff:**
+3. **Walk Through the Diff & Commit:**
    - Link directly to the exact lines changed (`[file.ts](file:///path#L10-L30)`).
    - Provide a 1-command or 1-click way to verify it (`npm test` or a specific button in the UI).
+   - Commit and push each small, verified step to `origin/main` (`https://github.com/akhilsrivatsa/scoreline`) so every change is a clean, inspectable commit on GitHub.
    - Stop and ask before moving to the next step.
