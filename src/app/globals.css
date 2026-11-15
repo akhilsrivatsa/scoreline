@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AlphaTab live playback bar & beat cursor highlights */
+.at-cursor-bar {
+  background: rgba(99, 102, 241, 0.11);
+  border-radius: 4px;
+}
+
+.at-cursor-beat {
+  background: rgba(79, 70, 229, 0.78);
+  width: 3px;
+}
+
+.at-highlight * {
+  fill: #4f46e5;
+  stroke: #4f46e5;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
