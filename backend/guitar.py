@@ -21,6 +21,14 @@ class FrettedNote:
     fret: int    # 0 (open) to 24
 
 
+@dataclass(frozen=True)
+class BarVariation:
+    option_number: int       # 1-based index for voice ("Option 1", "Option 2")
+    start_fret: int          # Anchor fret for voice ("7th fret", "12th fret")
+    start_string: int        # Starting string (1..6)
+    notes: list[FrettedNote]
+
+
 def find_candidates(
     midi_pitch: int,
     tuning: dict[int, int] = STANDARD_TUNING,
@@ -78,3 +86,50 @@ def solve_bar_frets(
         current_string = best.string
 
     return solved
+
+
+def generate_bar_variations(
+    midi_pitches: list[int],
+    tuning: dict[int, int] = STANDARD_TUNING,
+    max_stretch: int = 6,
+) -> list[BarVariation]:
+    """
+    Generate all playable ways (typically 3-5) to play a bar across the 24-fret neck,
+    ordered from lowest starting fret to highest starting fret.
+    """
+    if not midi_pitches:
+        return []
+
+    first_note_candidates = sorted(
+        find_candidates(midi_pitches[0], tuning),
+        key=lambda c: (c.fret, c.string),
+    )
+
+    variations: list[BarVariation] = []
+    for candidate in first_note_candidates:
+        notes = solve_bar_frets(
+            midi_pitches,
+            start_fret=candidate.fret,
+            start_string=candidate.string,
+            tuning=tuning,
+        )
+        # Filter out positions that force an awkward jump (> max_stretch frets between adjacent fretted notes)
+        fretted_jumps = [
+            abs(b.fret - a.fret)
+            for a, b in zip(notes, notes[1:])
+            if a.fret > 0 and b.fret > 0
+        ]
+        if any(jump > max_stretch for jump in fretted_jumps):
+            continue
+
+        variations.append(
+            BarVariation(
+                option_number=len(variations) + 1,
+                start_fret=candidate.fret,
+                start_string=candidate.string,
+                notes=notes,
+            )
+        )
+
+    return variations
+
