@@ -1,0 +1,19 @@
+# OS & Editor
+.DS_Store
+.idea/
+.vscode/
+
+# Dependencies & Build Artifacts
+node_modules/
+.next/
+dist/
+build/
+__pycache__/
+*.pyc
+.venv/
+venv/
+target/
+
+# Environment
+.env
+.env*.local
