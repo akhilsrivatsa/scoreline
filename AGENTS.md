@@ -16,3 +16,8 @@ The user can switch between two workflow skills at any time:
 - **Hybrid Loop Mode ([.agents/skills/hybrid-loop/SKILL.md](.agents/skills/hybrid-loop/SKILL.md)):**
   - Activated when the user says *"use hybrid loop"* (or asks to run tasks autonomously).
   - Execute tasks end-to-end autonomously (write files, run `pytest`, fix issues until green) without asking before each file edit, then present a clear walkthrough of the changes.
+
+## 3. Code Documentation & Naming Standard (`function-docstrings`)
+- Always follow [.agents/skills/function-docstrings/SKILL.md](.agents/skills/function-docstrings/SKILL.md):
+  - **Zero Abbreviated Variable Names:** Never use short forms like `env`, `sec`, `idx`, `n`, `t`, `rng`, `freq`, or `hf`. Always write out full, readable words (`attack_envelope`, `duration_seconds`, `start_sample_index`, `time_in_seconds`, `frequencies_in_hertz`).
+  - **Complete Function Docstrings:** Every function must document: (1) **What it does**, (2) **Inputs**, (3) **Outputs**, (4) **Use Cases**, and (5) **Concrete Example of Input and Output**.
