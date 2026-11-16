@@ -7,8 +7,12 @@
 - **100% Hands-Free Voice Input:** The player's hands are holding the guitar. Avoid requiring keyboard or mouse input during tab creation — recording bars, choosing among the 4–5 generated fretboard variations (*"Option 2"*, *"7th fret"*), and editing tabs must all work by voice.
 - **Bar-by-Bar Workflow:** Optimize for recording 1 bar (or short lick) at a time and cutting tab-writing time by 90%.
 
-## 2. Core Collaboration Rules
-- **Always Understandable (No Code Dumps):** Follow [.agents/skills/incremental-pairing/SKILL.md](.agents/skills/incremental-pairing/SKILL.md) on every turn:
-  - Touch at most **1–2 files (~50–150 lines max)** per step.
-  - Explain **what** we are building, **why**, and **inputs/outputs** in plain English before and after writing code.
-  - Commit and push each verified step to `origin/main` and pause for confirmation before moving to the next step.
+## 2. Workflow Modes (`peer-code-mode` vs. `hybrid-loop`)
+The user can switch between two workflow skills at any time:
+- **Peer Code Mode (Default — [.agents/skills/peer-code-mode/SKILL.md](.agents/skills/peer-code-mode/SKILL.md)):**
+  - **Always ask for approval BEFORE creating or editing any file.**
+  - Explain **what** we are building, **why**, and **inputs/outputs** in plain English first (`1–2 files`, `~50–150 lines max`).
+  - Leave modified/new files uncommitted in the IDE's **Git Changes** panel. Only run `git commit` and `git push` after the user explicitly approves.
+- **Hybrid Loop Mode ([.agents/skills/hybrid-loop/SKILL.md](.agents/skills/hybrid-loop/SKILL.md)):**
+  - Activated when the user says *"use hybrid loop"* (or asks to run tasks autonomously).
+  - Execute tasks end-to-end autonomously (write files, run `pytest`, fix issues until green) without asking before each file edit, then present a clear walkthrough of the changes.
