@@ -163,9 +163,9 @@ def classify_pick_intensity(peak_rms_amplitude: float) -> DetectedPickIntensity:
             "soft"
             "accent"
     """
-    if peak_rms_amplitude >= 0.43:
+    if peak_rms_amplitude >= 0.50:
         return "accent"
-    if peak_rms_amplitude >= 0.28:
+    if peak_rms_amplitude >= 0.32:
         return "normal"
     return "soft"
 
